@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ľúbim ťa 💗</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, pink, hotpink);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            overflow-x: hidden;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 10vw;
+            color: white;
+            animation: pulse 1.5s infinite;
+            text-shadow: 2px 2px 15px deeppink;
+            margin-bottom: 20px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        .love-text {
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 25px;
+            border-radius: 20px;
+            backdrop-filter: blur(6px);
+            color: white;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            text-shadow: 1px 1px 6px hotpink;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .love-text strong {
+            font-size: 1.4rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 6vw;
+            animation: float linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body onclick="playMusic()">
+
+    <h1>ĽÚBIM ŤA ❤️</h1>
+
+    <div class="love-text">
+        💖💗💞💘💕💝
+
+        <p>
+        No taaak pekného Valentína Lasko ajjjj keď no je to obyčajný deň lebo aj tak ťa ľúbim každý jeden deň rovnako a vždy viac a viacccc ale patri sa aj také oslaviťťť. Jee to fesss cool jak spolu vychádzame a som straššššne radddd za to veľmi veľmi veľmi ďakujem za všetko. Tak jak nerad programujem tak toto mi prišlo že by to bolo cool spraviť stránku ti 😆 takže neni to uplne perfektne 🙈.
+        <br><br>
+        Zaaaa rok smeee sa určite posunuli dosť dosťťť aaa aj sa mi veľmi pačii jak už všetko s tou voľnosťou robíme a taký aj Freestyle ideme. Dufamm že to tak ostane a bude len lepšie a lepšie.
+        <br><br>
+        Veľmi ti ďakujem ajjj za to že mi dávaš ten super pocitttt lásky o ktorom som nikdy nevedelll že to je tak úžasné. Si úžasná a oveľa viac jak ostatne moje frajerky ale si aj Tupelko malé krásne 😂❤️.
+        <br><br>
+        Budeme maťť fakt ten najviac cool život 😌.
+        <br><br>
+        Ďakujemmmmm fakt za všetko všetko čo pre mňa robiššš aaaa
+        <br><br>
+        <strong>LUUUUUUUUUUUUUUBIM TA ❤️❤️❤️❤️❤️❤️ (VIAC 😁)</strong>
+        </p>
+
+        💖💗💞💘💕💝
+    </div>
+
+    <!-- YouTube audio -->
+    <iframe 
+        id="player"
+        src="https://www.youtube.com/embed/xK4ZqrLys_k?enablejsapi=1"
+        style="display:none;"
+        allow="autoplay">
+    </iframe>
+
+    <script>
+        function playMusic() {
+            const iframe = document.getElementById("player");
+            if (!iframe.src.includes("autoplay=1")) {
+                iframe.src += "&autoplay=1";
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+
+            const hearts = ["❤️","💗","💖","💘","💞","💕"];
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (3 + Math.random() * 6) + "vw";
+            heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 8000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+</html>
